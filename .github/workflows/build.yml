@@ -1,0 +1,30 @@
+name: Build Windows exe
+on:
+  push: { branches: [main, master] }
+  pull_request:
+  workflow_dispatch:
+  release: { types: [published] }
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install compilers
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y g++ g++-mingw-w64-i686 g++-mingw-w64-x86-64
+      - name: Unit tests (core logic)
+        run: make test
+      - name: Build 32-bit exe
+        run: make win32
+      - name: Build 64-bit exe
+        run: make win64
+      - uses: actions/upload-artifact@v4
+        with:
+          name: MsstyleEditorXP-windows
+          path: dist/*.exe
+      - name: Attach to release
+        if: github.event_name == 'release'
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.exe
