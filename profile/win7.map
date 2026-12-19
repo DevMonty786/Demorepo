@@ -1,0 +1,58 @@
+; WineSkin profile: Windows 7
+; Native files the user must supply (from their own licensed Windows 7, 32- or 64-bit):
+;   shell32.dll comdlg32.dll user32.dll   (C:\Windows\System32)
+;   comctl32.dll  -> take the v6 copy from C:\Windows\winsxs\*microsoft.windows.common-controls_6.0.*\
+;   imageres.dll ddores.dll               (C:\Windows\System32)
+; Wine resource ids mostly follow the native shell32 ids (see docs/ICON_RESEARCH.md),
+; so 'auto' (same id on both sides) is the default.  Add explicit lines below to remap.
+profile Windows 7
+
+[shell32.dll]
+source shell32.dll
+auto icon on
+auto bitmap on
+auto cursor on
+; Example of an explicit remap (wine id = native id, optionally file:id):
+;   icon 4 = 4
+;   icon 8 = imageres.dll:27
+; Ids Wine invented (not present natively) are simply left alone.
+
+[comctl32.dll]
+source comctl32.dll
+auto icon on
+auto bitmap on
+auto cursor on
+
+[comdlg32.dll]
+source comdlg32.dll
+auto icon on
+auto bitmap on
+
+[user32.dll]
+; optional but useful: message-box icons, caption buttons, arrows, cursors
+source user32.dll
+auto icon on
+auto bitmap on
+auto cursor on
+
+[win32u.dll]
+; Wine's win32u has no icons; kept so the list matches what you asked for.
+source win32u.dll
+auto icon on
+
+[uxtheme.dll]
+; uxtheme only carries version info; the real look lives in an .msstyles file (see Registry tab).
+source uxtheme.dll
+auto icon on
+
+[ctl3d32.dll]
+source ctl3d32.dll
+auto icon on
+auto bitmap on
+
+[imageres.dll]
+; Wine does not ship imageres.dll.  It is resource-only, so it is copied as-is.
+install
+
+[ddores.dll]
+install
